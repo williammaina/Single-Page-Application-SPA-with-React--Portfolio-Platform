@@ -1,14 +1,25 @@
-import React from 'react';
+
+
+import React, { useState } from 'react';
 
 const Search = ({ onSearch }) => {
+  const [query, setQuery] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault(); // Prevents the page from refreshing
+    onSearch(query);
+  };
+
   return (
-    <div className="search-container">
+    <form className="search-container" onSubmit={handleSubmit}>
       <input
         type="text"
         placeholder="Search projects by name..."
-        onChange={(e) => onSearch(e.target.value)}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
       />
-    </div>
+      <button type="submit">Search</button>
+    </form>
   );
 };
 
